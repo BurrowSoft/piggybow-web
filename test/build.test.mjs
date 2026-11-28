@@ -429,6 +429,27 @@ describe('legal pages', () => {
     assert.ok(support.includes('If you turned on pig tips, it also deletes the random ID, its IP address and the daily count our server keeps for them.'));
   });
 
+  // The backup file (decision 98): what the policy and Help say about it.
+  test('the privacy policy and Help say what the backup file is, and that we never receive it', async () => {
+    const { outDir } = await buildTo('production', messages);
+    const privacy = await readFile(path.join(outDir, 'privacy.html'), 'utf8');
+    for (const line of [
+      '<strong>Back up to a file.</strong> In Me → Your data, Piggybow can make a copy of your journal locked with a password you choose.',
+      'You decide where to keep the file, for example on your computer or in your own cloud storage.',
+      'We never receive it, and we can&#39;t open it or recover its password.',
+    ]) {
+      assert.ok(privacy.includes(line), line);
+    }
+    const support = await readFile(path.join(outDir, 'support.html'), 'utf8');
+    for (const line of [
+      'In Me → Your data, choose Back up to a file and keep the file somewhere your new phone can reach.',
+      'On the new phone, tap &quot;Moving from another phone?&quot; when you start, or go to Me → Restore from a file.',
+    ]) {
+      assert.ok(support.includes(line), line);
+    }
+    assert.ok(!support.includes('Moving between Android and iPhone'), 'the old new-phone answer is gone');
+  });
+
   test('the privacy policy is live: its effective date, and what an email to us gives us', async () => {
     const { outDir } = await buildTo('production', messages);
     const html = await readFile(path.join(outDir, 'privacy.html'), 'utf8');

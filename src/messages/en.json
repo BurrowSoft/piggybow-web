@@ -33,7 +33,7 @@
       },
       "newPhone": {
         "q": "Can I move to a new phone?",
-        "a": "On Android, yes: to a new Android phone, if your phone backs up your apps, restore that backup on the new phone. Piggybow is only in a cloud backup when your phone has a screen lock, so the backup is encrypted. Android 8 and older don't back it up at all. App lock turns off after a restore, so turn it on again in Me. On iPhone, your journal isn't in your iCloud backup, so restoring one won't bring it back. Moving between Android and iPhone isn't possible yet. You can always keep a copy: Me → Export my data gives you a spreadsheet file (CSV) to save or send."
+        "a": "In Me → Your data, choose Back up to a file and keep the file somewhere your new phone can reach. On the new phone, tap \"Moving from another phone?\" when you start, or go to Me → Restore from a file."
       },
       "delete": {
         "q": "How do I delete my data?",
@@ -90,6 +90,8 @@
       "h": "Your choices",
       "exportLabel": "Export:",
       "export": "Me → Export my data saves your journal as a spreadsheet file (CSV) that you can keep anywhere.",
+      "backupLabel": "Back up to a file.",
+      "backup": "In Me → Your data, Piggybow can make a copy of your journal locked with a password you choose. You decide where to keep the file, for example on your computer or in your own cloud storage. We never receive it, and we can't open it or recover its password.",
       "deleteLabel": "Delete:",
       "delete": "Me → Delete all my data erases everything Piggybow stored on your phone. On Android, copies in your phone's own backup are managed in your Google account settings.",
       "offLabel": "Reminders and app lock",
