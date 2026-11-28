@@ -413,6 +413,7 @@ describe('legal pages', () => {
       '<strong>Pig tips, only if you turn them on.</strong>',
       'It never sends your notes, amounts, dates, goal names or anything you typed.',
       'to your top built-in categories and to the categories you made (together, never their names)',
+      'how your spends felt (worth it, not sure, not really, or not said)',
       'Anthropic doesn&#39;t use it to train AI models and deletes it within 30 days',
       'for 90 days to improve our filter',
       'Our server keeps a random app ID, the IP address it last connected from, and a count of tips per day',
