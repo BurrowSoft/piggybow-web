@@ -447,7 +447,16 @@ describe('legal pages', () => {
     ]) {
       assert.ok(support.includes(line), line);
     }
-    assert.ok(!support.includes('Moving between Android and iPhone'), 'the old new-phone answer is gone');
+    for (const line of [
+      // Decision 99: the question stays, and the answer keeps what's still true.
+      'Can I move to a new phone?',
+      'On Android, yes. In Me → Your data, choose Back up to a file',
+      'restoring that backup on a new Android phone also brings Piggybow back.',
+      'App lock turns off after a restore, so turn it on again in Me.',
+      'Moving between Android and iPhone isn&#39;t possible yet.',
+    ]) {
+      assert.ok(support.includes(line), line);
+    }
   });
 
   test('the privacy policy is live: its effective date, and what an email to us gives us', async () => {
