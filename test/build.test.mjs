@@ -436,7 +436,7 @@ describe('legal pages', () => {
     const { outDir } = await buildTo('production', messages);
     const privacy = await readFile(path.join(outDir, 'privacy.html'), 'utf8');
     for (const line of [
-      '<strong>Back up to a file.</strong> In Me → Your data, Piggybow can make a copy of your journal locked with a password you choose.',
+      '<strong>Back up to a file.</strong> On Android, in Me → Your data, Piggybow can make a copy of your journal locked with a password you choose.',
       'You decide where to keep the file, for example on your computer or in your own cloud storage.',
       'We never receive it, and we can&#39;t open it or recover its password.',
     ]) {

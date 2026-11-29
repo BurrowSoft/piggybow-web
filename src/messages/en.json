@@ -91,7 +91,7 @@
       "exportLabel": "Export:",
       "export": "Me → Export my data saves your journal as a spreadsheet file (CSV) that you can keep anywhere.",
       "backupLabel": "Back up to a file.",
-      "backup": "In Me → Your data, Piggybow can make a copy of your journal locked with a password you choose. You decide where to keep the file, for example on your computer or in your own cloud storage. We never receive it, and we can't open it or recover its password.",
+      "backup": "On Android, in Me → Your data, Piggybow can make a copy of your journal locked with a password you choose. You decide where to keep the file, for example on your computer or in your own cloud storage. We never receive it, and we can't open it or recover its password.",
       "deleteLabel": "Delete:",
       "delete": "Me → Delete all my data erases everything Piggybow stored on your phone. On Android, copies in your phone's own backup are managed in your Google account settings.",
       "offLabel": "Reminders and app lock",
