@@ -27,7 +27,7 @@
     }
   ],
   "policyVersions": {
-    "privacy": "2026-12-04"
+    "privacy": "2026-12-03"
   },
   "conditions": {
     "support-mailbox-live": {
