@@ -463,6 +463,43 @@ describe('legal pages', () => {
 
   // 0.3.0 (decisions 120, 123 and 138): receipt photos, the rating prompt,
   // the export's files and the share cards, each as the approved text.
+  // Help's "Using Piggybow" (UX, 3 Dec): 0.3.0's features, each answer as
+  // approved, in this order, under its own heading.
+  test('Help explains the wait list, challenges, category plans, sharing a goal and the language', async () => {
+    const { outDir } = await buildTo('production', messages);
+    const support = await readFile(path.join(outDir, 'support.html'), 'utf8');
+    const using = messages.support.using;
+    const group = support.indexOf('<section class="faq faq-group" id="using-piggybow">');
+    const heading = support.indexOf('<h2>Using Piggybow</h2>');
+    assert.ok(group !== -1 && group < heading, 'the group is its own section, its heading first');
+    assert.ok(heading > support.indexOf(messages.support.faq.pin.q), 'the group comes after the other questions');
+    let at = heading;
+    for (const key of ['waitList', 'challenges', 'catPlans', 'shareGoal', 'language']) {
+      const q = support.indexOf(`<h3>${escapeHtml(using[key].q)}</h3>`, at);
+      assert.ok(q > at, `${key}: its question, in order`);
+      assert.ok(support.includes(`<p>${escapeHtml(using[key].a)}</p>`), `${key}: its answer`);
+      at = q;
+    }
+    // What each answer must say (and what a Plus-off build does).
+    for (const line of [
+      'In Me → Money → Wait list, choose &quot;Add something&quot;',
+      'wait 1 day or 7 days.',
+      'The wait list stays on your phone.',
+      'They&#39;re small, optional goals, one at a time.',
+      'There are no reminders about it, and you can stop it anytime.',
+      'Set them in Me → Money → Category plans.',
+      'says &quot;Plan reached&quot; when its spends get there.',
+      'and your pig&#39;s name if you gave it one.',
+      'Amounts stay off unless you turn on &quot;Show amounts&quot;.',
+      'In Me → Appearance → Language.',
+      'English, Deutsch, Español, Français and Português (Brasil)',
+    ]) {
+      assert.ok(support.includes(line), line);
+    }
+    // Dropped on purpose: not true of the no-spend weekend (UX).
+    assert.ok(!support.includes('in a row or not'));
+  });
+
   test('the privacy policy and Help say what 0.3.0 adds: photos, rating, files and cards', async () => {
     const { outDir } = await buildTo('production', messages);
     const privacy = await readFile(path.join(outDir, 'privacy.html'), 'utf8');

@@ -55,6 +55,29 @@
         "q": "I forgot my PIN.",
         "a": "Tap \"Forgot PIN?\" and use your phone's own screen lock (fingerprint, face, PIN or pattern) to get in, then choose a new PIN. If your phone has no screen lock, the only way back in is to erase Piggybow's data on your phone and start over."
       }
+    },
+    "using": {
+      "h": "Using Piggybow",
+      "waitList": {
+        "q": "What's the wait list?",
+        "a": "A place to park something you want before you buy it. In Me → Money → Wait list, choose \"Add something\", say what it is (and about how much, if you like), and wait 1 day or 7 days. When the wait is over, Piggybow asks once, on Home: \"Still want it?\" Choose \"Yes, add it\" to note it as a spend, or \"Let it go\". Wants you let go show in Summary as money not spent. You can also open the list and answer early. The wait list stays on your phone."
+      },
+      "challenges": {
+        "q": "How do gentle challenges work?",
+        "a": "They're small, optional goals, one at a time. In Me → Your pig → Gentle challenges, pick one and tap \"Start\": a no-spend weekend, saving something every week for 4 weeks, noting 7 days, or waiting a day before 3 wants. While one is on, Home shows a quiet line with how it's going. There are no reminders about it, and you can stop it anytime."
+      },
+      "catPlans": {
+        "q": "What are category plans?",
+        "a": "A monthly amount for any category, if you'd like one. Set them in Me → Money → Category plans. Summary's month view then shows how this month is going in each planned category, and says \"Plan reached\" when its spends get there. Your weekly spending plan stays as it is, in Me → Your pig."
+      },
+      "shareGoal": {
+        "q": "How do I share a goal I reached?",
+        "a": "When you reach a goal, choose \"Share this goal\". You can also find it later in Me → Reached goals. You'll see the card first: your pig, the rainbow, the goal's name, the month you reached it, and your pig's name if you gave it one. Amounts stay off unless you turn on \"Show amounts\". \"Share\" sends only that picture, through your phone's own share sheet, to where you choose."
+      },
+      "language": {
+        "q": "How do I change the app's language?",
+        "a": "In Me → Appearance → Language. Piggybow speaks English, Deutsch, Español, Français and Português (Brasil), or it can follow your phone's language."
+      }
     }
   },
   "privacy": {

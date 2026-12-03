@@ -169,6 +169,18 @@ h2 {
   margin-top: 0.25rem;
 }
 
+/* A group of answers under its own heading ("Using Piggybow"): the group's
+   heading a step up, its questions looking like the page's other questions. */
+.faq-group > h2 {
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.faq h3 {
+  font-size: 1.25rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
 .site-footer {
   padding: var(--space);
   color: var(--muted);
