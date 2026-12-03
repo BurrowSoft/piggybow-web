@@ -461,6 +461,43 @@ describe('legal pages', () => {
     }
   });
 
+  // 0.3.0 (decisions 120, 123 and 138): receipt photos, the rating prompt,
+  // the export's files and the share cards, each as the approved text.
+  test('the privacy policy and Help say what 0.3.0 adds: photos, rating, files and cards', async () => {
+    const { outDir } = await buildTo('production', messages);
+    const privacy = await readFile(path.join(outDir, 'privacy.html'), 'utf8');
+    for (const line of [
+      '<strong>Receipt photos, only if you add one.</strong> You can attach one photo to an entry',
+      'without the photo&#39;s hidden details (such as where and when it was taken)',
+      'It isn&#39;t included in your phone&#39;s own backup. Photos are never sent to our server or to an AI.',
+      'if they don&#39;t all fit, the oldest are left out and the app tells you.',
+      'Deleting the entry deletes its photo, and Delete all my data deletes every photo.',
+      'locked with a password you choose. It includes your receipt photos, newest first, up to a size limit.',
+      '<strong>Rating the app.</strong> If you rate Piggybow when the app asks',
+      'Piggybow doesn&#39;t receive it.',
+      'saves your journal as spreadsheet files (CSV)',
+      'When you export your data, share a card (your year in review, or a goal you reached) or open a link to our website, you choose where it goes. A card holds only what its preview shows.',
+    ]) {
+      assert.ok(privacy.includes(line), line);
+    }
+    assert.ok(!privacy.includes('as a spreadsheet file (CSV)'), 'the old export line is gone');
+    // The photos paragraph sits in "What the app stores", before the phone's
+    // own backup; the rating line just before the choices sentence.
+    const stores = privacy.indexOf('id="what-the-app-stores"');
+    const photos = privacy.indexOf('Receipt photos, only if you add one.');
+    const leaves = privacy.indexOf('id="what-leaves-your-phone"');
+    assert.ok(stores < photos && photos < privacy.indexOf('On Android, if your phone backs up its apps') && photos < leaves);
+    assert.ok(privacy.indexOf('Rating the app.') < privacy.indexOf('When you export your data, share a card'));
+    const support = await readFile(path.join(outDir, 'support.html'), 'utf8');
+    for (const line of [
+      'Where are my receipt photos kept?',
+      'Piggybow keeps its copy only inside the app on your phone, not in your phone&#39;s own backup, and never uploads it.',
+      'or go to Me → Restore from a file. Receipt photos go into the backup file too; if they don&#39;t all fit, the oldest are left out and Piggybow tells you.',
+    ]) {
+      assert.ok(support.includes(line), line);
+    }
+  });
+
   test('the privacy policy is live: its effective date, and what an email to us gives us', async () => {
     const { outDir } = await buildTo('production', messages);
     const html = await readFile(path.join(outDir, 'privacy.html'), 'utf8');

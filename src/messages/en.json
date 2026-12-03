@@ -31,9 +31,13 @@
         "q": "Where are my entries stored?",
         "a": "On your phone, and in your phone's own backup (Google) if you've turned it on; on Android, only when that backup is end-to-end encrypted. On iPhone, your journal isn't in your iCloud backup. Piggybow has no account and no server for your money notes."
       },
+      "photos": {
+        "q": "Where are my receipt photos kept?",
+        "a": "Piggybow keeps its copy only inside the app on your phone, not in your phone's own backup, and never uploads it. They go into your backup file (up to a size limit), and they're deleted with their entry or with Delete all my data."
+      },
       "newPhone": {
         "q": "Can I move to a new phone?",
-        "a": "On Android, yes. In Me → Your data, choose Back up to a file and keep the file somewhere your new phone can reach. On the new phone, tap \"Moving from another phone?\" when you start, or go to Me → Restore from a file. If your phone backs up your apps, restoring that backup on a new Android phone also brings Piggybow back. Piggybow is only in a cloud backup when your phone has a screen lock, so the backup is encrypted. Android 8 and older don't back it up at all. App lock turns off after a restore, so turn it on again in Me. On iPhone, your journal isn't in your iCloud backup, so restoring one won't bring it back. Moving between Android and iPhone isn't possible yet."
+        "a": "On Android, yes. In Me → Your data, choose Back up to a file and keep the file somewhere your new phone can reach. On the new phone, tap \"Moving from another phone?\" when you start, or go to Me → Restore from a file. Receipt photos go into the backup file too; if they don't all fit, the oldest are left out and Piggybow tells you. If your phone backs up your apps, restoring that backup on a new Android phone also brings Piggybow back. Piggybow is only in a cloud backup when your phone has a screen lock, so the backup is encrypted. Android 8 and older don't back it up at all. App lock turns off after a restore, so turn it on again in Me. On iPhone, your journal isn't in your iCloud backup, so restoring one won't bring it back. Moving between Android and iPhone isn't possible yet."
       },
       "delete": {
         "q": "How do I delete my data?",
@@ -67,6 +71,8 @@
       "goals": "your savings goals;",
       "settings": "your settings: currency, what makes your pig happy, your weekly plan, reminder time, app lock and appearance.",
       "onPhone": "All of it is stored on your phone. If you turn on the app lock, your PIN is kept in your phone's secure storage.",
+      "photosLabel": "Receipt photos, only if you add one.",
+      "photos": "You can attach one photo to an entry, from your camera or your gallery. Piggybow makes a smaller copy, without the photo's hidden details (such as where and when it was taken), and keeps its copy only inside the app on your phone. It isn't included in your phone's own backup. Photos are never sent to our server or to an AI. If you make a backup file, the photos are included in it, encrypted with your backup password, up to a size limit; if they don't all fit, the oldest are left out and the app tells you. Deleting the entry deletes its photo, and Delete all my data deletes every photo. A photo you picked from your gallery stays in your gallery.",
       "backup": "On Android, if your phone backs up its apps to your Google account, that backup can include Piggybow's entries and settings, but only when the backup is end-to-end encrypted, which needs a screen lock on your phone. Android 8 and older don't back it up at all. The backup belongs to your Google account, and we can't see it. On iPhone, Piggybow keeps your journal out of iCloud Backup; a few app settings, like language and appearance, can be in it. Your app-lock PIN never moves to another phone."
     },
     "leaves": {
@@ -76,7 +82,9 @@
       "tips": "Piggybow can ask an AI to write your pig's tip of the day. To do that, it sends our server a short summary in numbers: what share of your spending went to your top built-in categories and to the categories you made (together, never their names), how your spends felt (worth it, not sure, not really, or not said), how many saves and active goals you have, how far along your plan and goal are (in %), what you said makes your pig happy, your language and the day of the week. It never sends your notes, amounts, dates, goal names or anything you typed.",
       "tipsWho": "Our server runs on Supabase in the USA, and the summary is passed to Anthropic (USA), whose AI writes the tip. Anthropic doesn't use it to train AI models and deletes it within 30 days, unless it's flagged for a safety review or the law requires longer. Our server keeps a random app ID, the IP address it last connected from, and a count of tips per day, to keep the service fair. The counts are deleted after 30 days, and the ID with its IP address after 30 days without tips. Supabase's logs also keep the IP address for up to 7 days, to protect the service from abuse. If you report a tip, we keep that tip's text and the reason you chose, without your ID, for 90 days to improve our filter. Turn tips off in Me → Pig tips, or use Delete all my data, and we delete that ID, its IP address and its count as soon as your phone is online.",
       "transfer": "Supabase and Anthropic are in the USA, so pig-tip data is transferred there. These transfers are covered by the European Commission's Standard Contractual Clauses in each provider's data processing terms.",
-      "choices": "When you export your data or open a link to our website, you choose where it goes."
+      "ratingLabel": "Rating the app.",
+      "rating": "If you rate Piggybow when the app asks, your app store (Google Play or the App Store) shows and handles the rating under its own terms. Piggybow doesn't receive it.",
+      "choices": "When you export your data, share a card (your year in review, or a goal you reached) or open a link to our website, you choose where it goes. A card holds only what its preview shows."
     },
     "noAds": {
       "h": "No ads, tracking or analytics",
@@ -89,9 +97,9 @@
     "choices": {
       "h": "Your choices",
       "exportLabel": "Export:",
-      "export": "Me → Export my data saves your journal as a spreadsheet file (CSV) that you can keep anywhere.",
+      "export": "Me → Export my data saves your journal as spreadsheet files (CSV) that you can keep anywhere.",
       "backupLabel": "Back up to a file.",
-      "backup": "On Android, in Me → Your data, Piggybow can make a copy of your journal locked with a password you choose. You decide where to keep the file, for example on your computer or in your own cloud storage. We never receive it, and we can't open it or recover its password.",
+      "backup": "On Android, in Me → Your data, Piggybow can make a copy of your journal locked with a password you choose. It includes your receipt photos, newest first, up to a size limit. You decide where to keep the file, for example on your computer or in your own cloud storage. We never receive it, and we can't open it or recover its password.",
       "deleteLabel": "Delete:",
       "delete": "Me → Delete all my data erases everything Piggybow stored on your phone. On Android, copies in your phone's own backup are managed in your Google account settings.",
       "offLabel": "Reminders and app lock",
