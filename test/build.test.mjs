@@ -484,6 +484,9 @@ describe('legal pages', () => {
     for (const line of [
       'In Me → Money → Wait list, choose &quot;Add something&quot;',
       'wait 1 day or 7 days.',
+      'When the wait is over, Home asks &quot;Still want it?&quot; until you answer.',
+      '&quot;Let it go&quot;, or &quot;Ask me tomorrow&quot;.',
+      'If you gave an amount, wants you let go show in Summary as money not spent.',
       'The wait list stays on your phone.',
       'They&#39;re small, optional goals, one at a time.',
       'There are no reminders about it, and you can stop it anytime.',
@@ -496,8 +499,10 @@ describe('legal pages', () => {
     ]) {
       assert.ok(support.includes(line), line);
     }
-    // Dropped on purpose: not true of the no-spend weekend (UX).
+    // Dropped on purpose: not true of the no-spend weekend (UX), and Home
+    // asks until you answer, not once (the Reviewer).
     assert.ok(!support.includes('in a row or not'));
+    assert.ok(!support.includes('asks once'));
   });
 
   test('the privacy policy and Help say what 0.3.0 adds: photos, rating, files and cards', async () => {

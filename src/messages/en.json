@@ -60,7 +60,7 @@
       "h": "Using Piggybow",
       "waitList": {
         "q": "What's the wait list?",
-        "a": "A place to park something you want before you buy it. In Me → Money → Wait list, choose \"Add something\", say what it is (and about how much, if you like), and wait 1 day or 7 days. When the wait is over, Piggybow asks once, on Home: \"Still want it?\" Choose \"Yes, add it\" to note it as a spend, or \"Let it go\". Wants you let go show in Summary as money not spent. You can also open the list and answer early. The wait list stays on your phone."
+        "a": "A place to park something you want before you buy it. In Me → Money → Wait list, choose \"Add something\", say what it is (and about how much, if you like), and wait 1 day or 7 days. When the wait is over, Home asks \"Still want it?\" until you answer. Choose \"Yes, add it\" to note it as a spend, \"Let it go\", or \"Ask me tomorrow\". If you gave an amount, wants you let go show in Summary as money not spent. You can also open the list and answer early. The wait list stays on your phone."
       },
       "challenges": {
         "q": "How do gentle challenges work?",
