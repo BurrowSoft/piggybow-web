@@ -454,7 +454,7 @@ describe('legal pages', () => {
       'Can I move to a new phone?',
       'On Android, yes. In Me → Your data, choose Back up to a file',
       'restoring that backup on a new Android phone also brings Piggybow back.',
-      'App lock turns off after a restore, so turn it on again in Me.',
+      'App lock turns off after a restore from your phone&#39;s backup, so turn it on again in Me.',
       'Moving between Android and iPhone isn&#39;t possible yet.',
     ]) {
       assert.ok(support.includes(line), line);
