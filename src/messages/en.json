@@ -77,6 +77,10 @@
       "language": {
         "q": "How do I change the app's language?",
         "a": "In Me → Appearance → Language. Piggybow speaks English, Deutsch, Español, Français and Português (Brasil), or it can follow your phone's language."
+      },
+      "keyboard": {
+        "q": "Can I use Piggybow with a keyboard?",
+        "a": "Yes. With a keyboard connected to your phone, Tab moves from one control to the next, and Enter or Space selects it. The control you're on has an outline around it, which goes away when you touch the screen. In the Add sheet, Tab goes through the form from top to bottom, then to Add."
       }
     }
   },

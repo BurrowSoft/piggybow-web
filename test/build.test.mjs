@@ -505,6 +505,31 @@ describe('legal pages', () => {
     assert.ok(!support.includes('asks once'));
   });
 
+  // The keyboard answer (UX's copy review, 7 Dec): after the language answer,
+  // only what the app does and its tests pin. The keypad sentence waits for
+  // its own test; no platform named; Year in review left out.
+  test('Help says how to use Piggybow with a keyboard, after the language answer', async () => {
+    const { outDir } = await buildTo('production', messages);
+    const support = await readFile(path.join(outDir, 'support.html'), 'utf8');
+    const using = messages.support.using;
+    const language = support.indexOf(`<h3>${escapeHtml(using.language.q)}</h3>`);
+    const keyboard = support.indexOf(`<h3>${escapeHtml(using.keyboard.q)}</h3>`);
+    assert.ok(language !== -1 && keyboard > language, 'the keyboard question comes after the language one');
+    assert.ok(keyboard < support.indexOf('</section>', language), 'in the Using Piggybow group');
+    assert.equal(using.keyboard.q, 'Can I use Piggybow with a keyboard?');
+    assert.ok(support.includes(`<p>${escapeHtml(using.keyboard.a)}</p>`), 'its answer');
+    for (const line of [
+      'With a keyboard connected to your phone, Tab moves from one control to the next, and Enter or Space selects it.',
+      'The control you&#39;re on has an outline around it, which goes away when you touch the screen.',
+      'In the Add sheet, Tab goes through the form from top to bottom, then to Add.',
+    ]) {
+      assert.ok(support.includes(line), line);
+    }
+    for (const word of ['keypad', 'lock screen', 'On Android', 'Year in review', 'screen reader']) {
+      assert.ok(!using.keyboard.a.includes(word), word);
+    }
+  });
+
   test('the privacy policy and Help say what 0.3.0 adds: photos, rating, files and cards', async () => {
     const { outDir } = await buildTo('production', messages);
     const privacy = await readFile(path.join(outDir, 'privacy.html'), 'utf8');
