@@ -33,11 +33,11 @@
       },
       "photos": {
         "q": "Where are my receipt photos kept?",
-        "a": "Piggybow keeps its copy only inside the app on your phone, not in your phone's own backup, and never uploads it. They go into your backup file (up to a size limit), and they're deleted with their entry or with Delete all my data."
+        "a": "Piggybow keeps its copy only inside the app on your phone, not in your phone's own backup, and never uploads it. On Android, they also go into your backup file (up to a size limit). They're deleted with their entry or with Delete all my data."
       },
       "newPhone": {
         "q": "Can I move to a new phone?",
-        "a": "On Android, yes. In Me → Your data, choose Back up to a file and keep the file somewhere your new phone can reach. On the new phone, tap \"Moving from another phone?\" when you start, or go to Me → Restore from a file. Receipt photos go into the backup file too; if they don't all fit, the oldest are left out and Piggybow tells you. If your phone backs up your apps, restoring that backup on a new Android phone also brings Piggybow back. Piggybow is only in a cloud backup when your phone has a screen lock, so the backup is encrypted. Android 8 and older don't back it up at all. App lock turns off after a restore from your phone's backup, so turn it on again in Me. On iPhone, your journal isn't in your iCloud backup, so restoring one won't bring it back. Moving between Android and iPhone isn't possible yet."
+        "a": "On Android, yes. In Me → Your data, choose Back up to a file and keep the file somewhere your new phone can reach. On the new phone, tap \"Moving from another phone?\" when you start, or go to Me → Restore from a file. Receipt photos go into the backup file too; if they don't all fit, the oldest are left out and Piggybow tells you. If your phone backs up your apps, restoring that backup on a new Android phone also brings Piggybow back. Piggybow is only in a cloud backup when your phone has a screen lock, so the backup is encrypted. Android 8 and older don't back it up at all. App lock turns off after a restore from your phone's backup, so turn it on again in Me. On iPhone, moving to a new iPhone isn't possible yet: your journal isn't in your iCloud backup, so restoring one won't bring it back. Moving between Android and iPhone isn't possible yet."
       },
       "delete": {
         "q": "How do I delete my data?",
@@ -53,7 +53,7 @@
       },
       "pin": {
         "q": "I forgot my PIN.",
-        "a": "Tap \"Forgot PIN?\" and use your phone's own screen lock (fingerprint, face, PIN or pattern) to get in, then choose a new PIN. If your phone has no screen lock, the only way back in is to erase Piggybow's data on your phone and start over."
+        "a": "Tap \"Forgot PIN?\" and use your phone's own lock to get in (on Android, your fingerprint, face, PIN or pattern; on iPhone, your passcode), then choose a new PIN. If your phone has no lock of its own, the only way back in is to erase Piggybow's data on your phone and start over."
       }
     },
     "using": {
