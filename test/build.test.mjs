@@ -531,6 +531,28 @@ describe('legal pages', () => {
     }
   });
 
+  // Help for an iPhone reader (UX, 7 Dec): the iPhone app has no backup
+  // file yet, can't move to a new iPhone yet, and its own lock is the
+  // passcode.
+  test('Help is true on iPhone: photos, a new phone and a forgotten PIN', async () => {
+    const { outDir } = await buildTo('production', messages);
+    const support = await readFile(path.join(outDir, 'support.html'), 'utf8');
+    for (const line of [
+      'On Android, they also go into your backup file (up to a size limit). They&#39;re deleted with their entry or with Delete all my data.',
+      'On iPhone, moving to a new iPhone isn&#39;t possible yet: your journal isn&#39;t in your iCloud backup, so restoring one won&#39;t bring it back.',
+      'Moving between Android and iPhone isn&#39;t possible yet.',
+      'use your phone&#39;s own lock to get in (on Android, your fingerprint, face, PIN or pattern; on iPhone, your passcode), then choose a new PIN.',
+      'If your phone has no lock of its own, the only way back in is to erase Piggybow&#39;s data on your phone and start over.',
+    ]) {
+      assert.ok(support.includes(line), line);
+    }
+    // Gone: the photos answer that read as true on every phone, and the
+    // PIN answer's Android-only words.
+    assert.ok(!support.includes('They go into your backup file'));
+    assert.ok(!support.includes('own screen lock'));
+    assert.ok(!support.includes('has no screen lock'));
+  });
+
   test('the privacy policy and Help say what 0.3.0 adds: photos, rating, files and cards', async () => {
     const { outDir } = await buildTo('production', messages);
     const privacy = await readFile(path.join(outDir, 'privacy.html'), 'utf8');
