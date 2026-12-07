@@ -507,7 +507,8 @@ describe('legal pages', () => {
 
   // The keyboard answer (UX's copy review, 7 Dec): after the language answer,
   // only what the app does and its tests pin (a PIN typed on the lock screen,
-  // then Enter); no platform named; Year in review left out.
+  // then Enter); Android only until an iPhone hardware-keyboard check
+  // (UX); Year in review left out.
   test('Help says how to use Piggybow with a keyboard, after the language answer', async () => {
     const { outDir } = await buildTo('production', messages);
     const support = await readFile(path.join(outDir, 'support.html'), 'utf8');
@@ -519,14 +520,14 @@ describe('legal pages', () => {
     assert.equal(using.keyboard.q, 'Can I use Piggybow with a keyboard?');
     assert.ok(support.includes(`<p>${escapeHtml(using.keyboard.a)}</p>`), 'its answer');
     for (const line of [
-      'With a keyboard connected to your phone, Tab moves from one control to the next, and Enter or Space selects it.',
+      'Yes, on Android. With a keyboard connected to your phone, Tab moves from one control to the next, and Enter or Space selects it.',
       'While you use the keyboard, the control you&#39;re on has an outline around it, which goes away when you touch the screen.',
       'In the Add sheet, Tab goes through the form from top to bottom, then to Add.',
       'On the lock screen, you can type your PIN and press Enter.',
     ]) {
       assert.ok(support.includes(line), line);
     }
-    for (const word of ['digit', 'On Android', 'Year in review', 'screen reader']) {
+    for (const word of ['digit', 'iPhone', 'Year in review', 'screen reader']) {
       assert.ok(!using.keyboard.a.includes(word), word);
     }
   });
