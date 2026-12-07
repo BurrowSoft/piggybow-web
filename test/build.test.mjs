@@ -520,7 +520,7 @@ describe('legal pages', () => {
     assert.ok(support.includes(`<p>${escapeHtml(using.keyboard.a)}</p>`), 'its answer');
     for (const line of [
       'With a keyboard connected to your phone, Tab moves from one control to the next, and Enter or Space selects it.',
-      'The control you&#39;re on has an outline around it, which goes away when you touch the screen.',
+      'While you use the keyboard, the control you&#39;re on has an outline around it, which goes away when you touch the screen.',
       'In the Add sheet, Tab goes through the form from top to bottom, then to Add.',
     ]) {
       assert.ok(support.includes(line), line);
