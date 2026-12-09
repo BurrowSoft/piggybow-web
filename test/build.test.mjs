@@ -630,7 +630,7 @@ describe('legal pages', () => {
     for (const line of [
       'Pig tips may be written by AI. They can be wrong or not fit your situation, so use your own judgment.',
       'Some features are part of Piggybow Plus, a subscription offered inside the app.',
-      'Prices are shown in the app before you buy, in your local currency, as shown by Google Play or the App Store.',
+      'Prices are shown in the app before you buy, in your local currency, as converted by Google Play or the App Store.',
       "If your phone is lost, reset or replaced without a backup (your phone's own, or Piggybow's backup file on Android), we can't restore your journal.",
     ]) {
       assert.ok(html.includes(escapeHtml(line)), line);
@@ -639,6 +639,7 @@ describe('legal pages', () => {
     assert.ok(advice.includes('Pig tips may be written by AI.'), 'the AI line is in §2');
     assert.ok(!html.includes('a subscription you can buy inside the app'));
     assert.ok(!html.includes('as set by Google Play'));
+    assert.ok(!html.includes('as shown by Google Play'));
   });
 
   test('the terms\' blanks keep them off production until they are filled', async () => {
