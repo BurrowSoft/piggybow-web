@@ -598,6 +598,62 @@ describe('legal pages', () => {
     assert.ok(html.includes('are passed on to our mailbox by Forward Email, an email-forwarding service.'));
     assert.ok(!html.includes('draft-banner'));
   });
+
+  test('the terms have the draft\'s eleven sections, in order, and link the privacy policy', async () => {
+    const { outDir } = await buildTo('preview', messages);
+    const html = await readFile(path.join(outDir, 'terms.html'), 'utf8');
+    const ids = [...html.matchAll(/<section id="([\w-]+)">/g)].map((m) => m[1]);
+    assert.deepEqual(ids, [
+      'what-piggybow-is',
+      'not-financial-advice',
+      'your-journal',
+      'age',
+      'plus',
+      'fair-use',
+      'changes',
+      'no-warranty',
+      'liability',
+      'law',
+      'contact',
+    ]);
+    assert.ok(html.includes('<a href="/privacy">'), 'the journal section links the privacy policy');
+    assert.ok(html.includes(`<a href="mailto:${config.supportEmail}">`), 'the contact section links the support address');
+    // The stores' subscription wording (auto-renewal, cancelling, the trial) is on the page;
+    // the 24 hours are the App Store's rule only.
+    for (const needed of ['renews automatically', 'cancel before it ends (on the App Store, at least 24 hours before)', 'free trial']) {
+      assert.ok(html.includes(needed), needed);
+    }
+    // On iPhone the journal is never in the phone's backup, so the journal section says so.
+    const iphone = "On iPhone, your journal isn't in your phone's backup at all.";
+    assert.ok(html.includes(escapeHtml(iphone)), iphone);
+    // §2's AI line (decision 94), the paywall-neutral Plus intro, and §3's backup file.
+    for (const line of [
+      'Pig tips may be written by AI. They can be wrong or not fit your situation, so use your own judgment.',
+      'Some features are part of Piggybow Plus, a subscription offered inside the app.',
+      'Prices are shown in the app before you buy, in your local currency, as converted by Google Play or the App Store.',
+      "If your phone is lost, reset or replaced without a backup (your phone's own, or Piggybow's backup file on Android), we can't restore your journal.",
+    ]) {
+      assert.ok(html.includes(escapeHtml(line)), line);
+    }
+    const advice = html.slice(html.indexOf('<section id="not-financial-advice">'), html.indexOf('<section id="your-journal">'));
+    assert.ok(advice.includes('Pig tips may be written by AI.'), 'the AI line is in §2');
+    assert.ok(!html.includes('a subscription you can buy inside the app'));
+    assert.ok(!html.includes('as set by Google Play'));
+    assert.ok(!html.includes('as shown by Google Play'));
+  });
+
+  test('the terms\' blanks keep them off production until they are filled', async () => {
+    // Even with the gate met, a [DRAFT] blank (the legal name, the country, the law, the date)
+    // stops the build.
+    const termsMet = structuredClone(config);
+    termsMet.conditions['terms-text-approved'].met = true;
+    const outDir = path.join(await mkdtemp(path.join(tmpdir(), 'pb-terms-')), 'dist');
+    temps.push(path.dirname(outDir));
+    await assert.rejects(
+      build({ outDir, mode: 'production', messages, config: termsMet }),
+      /\[DRAFT\] text can't go to production/,
+    );
+  });
 });
 
 describe('config', () => {
