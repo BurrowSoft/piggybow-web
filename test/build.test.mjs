@@ -626,6 +626,17 @@ describe('legal pages', () => {
     // On iPhone the journal is never in the phone's backup, so the journal section says so.
     const iphone = "On iPhone, your journal isn't in your phone's backup at all.";
     assert.ok(html.includes(escapeHtml(iphone)), iphone);
+    // §2's AI line (decision 94), the paywall-neutral Plus intro, and §3's backup file.
+    for (const line of [
+      'Pig tips may be written by AI. They can be wrong or not fit your situation, so use your own judgment.',
+      'Some features are part of Piggybow Plus, a subscription offered inside the app.',
+      "If your phone is lost, reset or replaced without a backup (your phone's own, or Piggybow's backup file on Android), we can't restore your journal.",
+    ]) {
+      assert.ok(html.includes(escapeHtml(line)), line);
+    }
+    const advice = html.slice(html.indexOf('<section id="not-financial-advice">'), html.indexOf('<section id="your-journal">'));
+    assert.ok(advice.includes('Pig tips may be written by AI.'), 'the AI line is in §2');
+    assert.ok(!html.includes('a subscription you can buy inside the app'));
   });
 
   test('the terms\' blanks keep them off production until they are filled', async () => {

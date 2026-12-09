@@ -153,14 +153,15 @@
     },
     "advice": {
       "h": "2. Not financial advice",
-      "body": "Piggybow's ideas and tips are everyday saving habits. They aren't financial, tax, legal or investment advice. Decisions about your money are yours."
+      "body": "Piggybow's ideas and tips are everyday saving habits. They aren't financial, tax, legal or investment advice. Decisions about your money are yours.",
+      "ai": "Pig tips may be written by AI. They can be wrong or not fit your situation, so use your own judgment."
     },
     "yours": {
       "h": "3. Your journal is yours",
       "body": "What you write in Piggybow belongs to you. It stays on your phone. If your phone's own backup is turned on, it may also be in that backup, only when that backup is end-to-end encrypted on Android. We don't receive it. You can export it or delete it at any time in the app.",
       "privacy": "The Privacy Policy explains this in full:",
       "privacyLink": "www.piggybow.com/privacy",
-      "phone": "Because your journal lives on your phone, keeping your phone and its backups safe is up to you. If your phone is lost, reset or replaced without a backup, we can't restore your journal. On iPhone, your journal isn't in your phone's backup at all."
+      "phone": "Because your journal lives on your phone, keeping your phone and its backups safe is up to you. If your phone is lost, reset or replaced without a backup (your phone's own, or Piggybow's backup file on Android), we can't restore your journal. On iPhone, your journal isn't in your phone's backup at all."
     },
     "age": {
       "h": "4. Age",
@@ -168,7 +169,7 @@
     },
     "plus": {
       "h": "5. Piggybow Plus (subscription)",
-      "intro": "Some features are part of Piggybow Plus, a subscription you can buy inside the app.",
+      "intro": "Some features are part of Piggybow Plus, a subscription offered inside the app.",
       "prices": "Prices are shown in the app before you buy, in your local currency, as set by Google Play or the App Store.",
       "payment": "Payment is handled by Google Play or the App Store under their terms. We never see your card details.",
       "renewLead": "Your subscription renews automatically",
